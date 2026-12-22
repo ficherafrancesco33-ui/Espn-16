@@ -44,7 +44,7 @@ addEventListener("popstate",()=>{if(back()){try{history.pushState({e16:1},"")}ca
 let sx=null,sy=0;addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX<28?t.clientX:null;sy=t.clientY},{passive:true});
 addEventListener("touchend",e=>{if(sx==null)return;const t=e.changedTouches[0];if(t.clientX-sx>innerWidth*.25&&Math.abs(t.clientY-sy)<80)back();sx=null},{passive:true});
 /* logo: aggiorna l app (nuova versione e dati freschi); scritta: Home */
-addEventListener("click",e=>{const l=e.target.closest(".lglogo");if(l){e.preventDefault();e.stopImmediatePropagation();l.style.transition="transform .5s";l.style.transform="rotate(360deg)";
+addEventListener("click",e=>{const l=e.target.closest(".lglogo");if(l){e.preventDefault();e.stopImmediatePropagation();/* (22/12/2026) Francesco: il logo gira come su Dreamers (classe .spin, giro di 0,6 s) */l.classList.remove("spin");void l.offsetWidth;l.classList.add("spin");
   save();const go=()=>location.reload();/* (70) si riapre nella stessa pagina */try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r?r.update():null).catch(()=>{}).finally(()=>setTimeout(go,350))}catch(_){setTimeout(go,350)}return}
  const b=e.target.closest(".brand");if(b){e.preventDefault();e.stopImmediatePropagation();NAV.length=0;cur="home";curTeam=null;render();scrollTo(0,0)}},true);
 {const st=document.createElement("style");st.textContent=".navhl{outline:3px solid #facc15!important;outline-offset:2px;border-radius:10px;transition:outline-color .4s}";document.head.appendChild(st)}

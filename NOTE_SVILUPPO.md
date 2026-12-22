@@ -242,3 +242,4 @@ QUANDO LA LEGA TORNA PUBBLICA (lo dice Francesco): controllo completo e sincroni
 (22/12/2026) v155 – scheda COPPA spostata subito prima della SALA TROFEI (dopo Sala Draft).
 (22/12/2026) v156 – cassa Ducks senza il bordino bianco (resta la linea viola sopra e sotto).
 (22/12/2026) v157 – REGOLA FRANCESCO: animazioni tolte da tutti i campi (campo-fx.js fxMode sempre "off", tasto .fxbtn nascosto, stelline .txtw ferme). Tabellone dello scontro diretto (h2.lbmh) al centro esatto: colonne laterali uguali (1fr auto 1fr).
+(22/12/2026) v158 – tocco sul logo ESPN 16 (aggiorna): il logo fa un giro completo come su Dreamers (classe .spin, keyframes lgspin 0,6 s), poi la pagina si ricarica.
