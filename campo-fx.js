@@ -13,7 +13,7 @@
 "use strict";
 const MODES=[["palla","Palla e canestro"],["crollo","Crollo del pavimento"],["off","Animazioni spente"]];
 const K="e16_fx",NS="http://www.w3.org/2000/svg";
-const fxMode=()=>{let v=null;try{v=localStorage.getItem(K)}catch(e){}return MODES.some(m=>m[0]===v)?v:"palla"};
+const fxMode=()=>"off";/* (22/12/2026) Francesco: animazioni tolte da tutti i campi (prima: scelta del telefono, localStorage e16_fx) */
 const fxNome=m=>(MODES.find(x=>x[0]===m)||MODES[0])[1];
 const team=()=>{try{return window.e16RT?e16RT():null}catch(e){return null}};
 /* (73) solo nella pagina Campo (non nelle schede squadra), app visibile, senza lo stadio Dream sopra */

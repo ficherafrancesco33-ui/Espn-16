@@ -1220,6 +1220,13 @@ main .tvdual{display:none}
 .hsxt{font:800 9px var(--display,inherit);letter-spacing:.06em;color:#7dd3fc;text-align:center;margin-top:5px}
 html:not(.notte) .hsxh{color:#0e7490}
 /* (22/12) niente più interruttore giorno/notte */
+/* (22/12) campi senza animazioni (niente tasto) e tabellone dello scontro diretto al centro esatto: colonne laterali uguali */
+.fxbtn{display:none!important}
+.court .txtw,.court .txtw *{animation:none!important}
+html body main h2.lbmh:not(#c1):not(#c2){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+html body main h2.lbmh:not(#c1):not(#c2)>:first-child{justify-self:start}
+html body main h2.lbmh:not(#c1):not(#c2)>.lbmw{justify-self:center}
+html body main h2.lbmh:not(#c1):not(#c2)>:last-child{justify-self:end}
 #sw{display:none!important}
 /* (22/12) stile 2K (come Dreamers): sfondo con bagliori viola/ciano/rosa e griglia sottile, schede e barra di ricerca in viola */
 html[data-thx="duemila"] body:not(#z1):not(#z2){background:radial-gradient(1150px 580px at 50% 12%,rgba(124,58,237,.52),transparent 58%) fixed,radial-gradient(1000px 560px at 50% 112%,rgba(56,225,255,.27),transparent 60%) fixed,radial-gradient(720px 480px at 94% 1%,rgba(255,77,184,.23),transparent 58%) fixed,repeating-linear-gradient(0deg,rgba(139,92,246,.065) 0 1px,transparent 1px 46px) fixed,#0a0713!important}
