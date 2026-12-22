@@ -9,7 +9,7 @@ const OUT = new URL("../lega-data.js", import.meta.url);
 async function get(q, filter) {
   for (let i = 0; i < 4; i++) {
     try { const h = { "user-agent": "espn16-app" }; if (filter) h["x-fantasy-filter"] = JSON.stringify(filter);
-      const r = await fetch(B + q, { headers: h }); if (r.ok) return await r.json(); } catch (e) {}
+      const r = await fetch(B + q, { headers: h }); if (r.ok) return await r.json(); console.log("ESPN lega: risposta " + r.status + " per " + q + " · " + String(await r.text()).slice(0, 200).replace(/\s+/g, " ")); } catch (e) { console.log("ESPN lega: errore di rete " + (e && e.message)) }
     await new Promise(r => setTimeout(r, 1500 * (i + 1)));
   }
   throw new Error("ESPN lega non risponde: " + q);
