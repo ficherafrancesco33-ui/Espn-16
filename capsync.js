@@ -15,7 +15,9 @@ const nk=n=>{try{return __ownKey(n)}catch(_){return String(n).toLowerCase()}};
 const r1=v=>Math.round(v*10)/10;
 const CAP0=JSON.parse(JSON.stringify(CAP));
 let SIG="";
-function sync(){const sig=JSON.stringify(Object.keys(ROSE).map(t=>[t,(ROSE[t]||[]).map(g=>g[0])]));if(sig===SIG)return false;SIG=sig;
+/* (22/12/2026) le rose ESPN valgono solo se più recenti del file della lega (CAP_FILE in cap-data.js): con rose vecchie niente deduzioni, contano i contratti del file */
+function fresh(){try{const f=typeof CAP_FILE!=="undefined"?Date.parse(CAP_FILE):0,ts=window.__e16RoseTs||(typeof LEGA!=="undefined"&&LEGA.upd)||0;return ts>=f}catch(_){return true}}
+function sync(){if(!fresh()){for(const t in CAP0)CAP[t]=JSON.parse(JSON.stringify(CAP0[t]));window.E16MOV=[];try{window.e16CtReset&&e16CtReset()}catch(_){}return true}const sig=JSON.stringify(Object.keys(ROSE).map(t=>[t,(ROSE[t]||[]).map(g=>g[0])]));if(sig===SIG)return false;SIG=sig;
  const own={};for(const t in CAP0)for(const p of CAP0[t].pl||[])own[nk(p[0])]=t;
  const espn={};for(const t in ROSE)for(const g of ROSE[t]||[])espn[nk(g[0])]={t,n:g[0]};
  const M=[],MV=[];
@@ -33,5 +35,5 @@ function sync(){const sig=JSON.stringify(Object.keys(ROSE).map(t=>[t,(ROSE[t]||[
   C.pl.push([e.n,[v],0,1]);C.occ[0]=r1((C.occ[0]||0)+v);C.libero=r1((C.libero!=null?C.libero:0)-v);M.push({ty:"firma",t:e.t,n:e.n,v})}
  window.E16MOV=M;try{window.e16CtReset&&e16CtReset()}catch(_){}return true}
 window.e16CapSync=sync;sync();
-const SR=window.e16SetRose;if(SR)window.e16SetRose=function(){const r=SR.apply(this,arguments);try{sync()}catch(_){}return r};
+const SR=window.e16SetRose;if(SR)window.e16SetRose=function(){window.__e16RoseTs=Date.now();const r=SR.apply(this,arguments);try{sync()}catch(_){}return r};
 })();

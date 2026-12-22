@@ -5,6 +5,12 @@
    (ESPN non mostra in pubblico le scelte scambiate né chi è stato poi ceduto di nuovo); se c è una riga a mano per la stessa data e le stesse squadre vale quella.
    LEGA.mov = firme e tagli di free agent («Movimenti»). Banner in Home per 24 ore dopo ogni scambio, come Dreamers (tocca → Storico trade). */
 const TRADES=[
+ /* (22/12/2026) scambi presi dal file della lega del 22/12 (contratti e scelte) con data e ora registrate da ESPN */
+ {data:"07/12/2026",ora:"22:24",titolo:"Scambio",lati:[["CHA",["Austin Reaves"]],["LVA",["Keyonte George"]]]},
+ {data:"07/12/2026",ora:"09:34",titolo:"Scambio",lati:[["LVA",["Paolo Banchero","Bennett Stirtz","Scelta 1° giro 2028 (la loro, tornata dai Mayans)"]],["CAN",["Jaylon Tyson","Darius Acuff Jr.","Scelta 1° giro 2027 (dei Bluesky, migliore tra Bluesky e Mavericks)","Scelta 1° giro 2030 (degli Aliens, swap con Mayans e Bluesky)","Scelta 2° giro 2030 (dei TeaBags)","Swap 1° giro 2029: i Mayans prendono la migliore anche con la scelta degli Aliens"]]]},
+ {data:"30/11/2026",ora:"11:57",titolo:"Scambio",lati:[["WIC",["Karim Lopez","Bobby Portis","Scelta 2° giro 2029 (via Houston)"]],["BOS",["Nique Clifford","Ryan Kalkbrenner"]]]},
+ {data:"30/11/2026",ora:"11:29",titolo:"Scambio",lati:[["CHA",["Anfernee Simons"]],["DET",["De'Andre Hunter"]]]},
+ {data:"23/11/2026",ora:"09:28",titolo:"Scambio",lati:[["HON",["Miles Bridges"]],["CHA",["Andrew Wiggins","Josh Hart"]]]},
  /* (113) scambio Quebec-Cleveland del 15/11/2026 */
  {data:"15/11/2026",ora:"15:44",titolo:"Scambio",lati:[["QUE",["Brayden Burries","Morez Johnson Jr.","Hannes Steinbach","Scelta 1° giro 2031 (dei Cadavers)","Scelta 2° giro 2027 (dei Mayans)","Scelta 2° giro 2027 (dei Mavericks)"]],["CLE",["Brandon Miller","Christian Braun"]]]},
  /* (111) foto «ESPN Trade a 2 squadre» (12/11/2026): ai Ducks Ament, Philon Jr. e la 2ª 2028 dei Bluesky; ai Bluesky Sharpe e Aldama. In campo con la nuova squadra dal turno che parte lunedì */
