@@ -1217,6 +1217,8 @@ main .tvdual{display:none}
 .hsxpw s{display:block;height:100%;text-decoration:none}
 .hsxt{font:800 9px var(--display,inherit);letter-spacing:.06em;color:#7dd3fc;text-align:center;margin-top:5px}
 html:not(.notte) .hsxh{color:#0e7490}
+/* (22/12) Francesco: sfondi dei loghi della Home un po più luminosi (versione 1), i Ducks restano come sono */
+html body .hmrail .hrl:not([data-team=DUC]):not(#r1):not(#r2):not(#r3):not(#r4){background:linear-gradient(160deg,color-mix(in srgb,var(--tc),#fff 12%),color-mix(in srgb,var(--tc) 72%,#000))!important;box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 16px color-mix(in srgb,var(--tc) 60%,transparent)!important}
 /* (22/12) casella della Home con le schede come Dreamers */
 .hmtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(5,10,25,.62);border-radius:11px;padding:3px;margin-bottom:9px}
 .hmtab{all:unset;text-align:center;cursor:pointer;font-family:var(--display,inherit);font-style:italic;font-weight:800;font-size:12px;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:#9fb4d8;padding:5px 2px;border-radius:8px;transition:background .15s,color .15s}
