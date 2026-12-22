@@ -13,11 +13,14 @@
      stagione. Righe dalla 1ª all ultima (posizione finale, playoff compresi): {t:"HOU",n:"Houston Orange Lions",gm:"…",v:15,p:5}
      n = nome della squadra quell anno, gm = general manager, v-p = vittorie e sconfitte della stagione regolare.
      t = sigla di oggi (le vecchie squadre si riconoscono dal GM); t:null = franchigia che non c è più (badge grigio, non conta nelle bacheche).
-     La stagione 2023/24 non ha classifica: restano solo i suoi trofei (2024*). */
+     La stagione 2023/24 non ha classifica: restano solo i suoi trofei (2024*).
+   - coppe:   vincitori della McGee Cup  → {a:2027,t:"HOU"}. La vincitrice della stagione in corso entra DA SOLA appena la finale è chiusa
+     (coppa.js → mcgeeCampione); scriverla qui solo per le edizioni passate o per fissarla a mano. */
 const ALBO={
  titoli:[{a:2024,t:"CAN",nota:"*"},{a:2025,t:"BOS"},{a:2026,t:"HOU"}],
  conf:[{a:2024,t:"CAN",nota:"*"},{a:2024,t:"FAL",nota:"*"},{a:2025,t:"ALA"},{a:2025,t:"BOS"},{a:2026,t:"HOU"}],
  record:[{a:2024,t:"FAL",nota:"*"},{a:2025,t:"ALA"},{a:2026,t:"HON"}],
+ coppe:[]/* (21/12) McGee Cup: prima edizione 2026/27 */,
  exNomi:{FAL:{2024:"Seattle Sonics"}},
  CLASSIFICHE:{
   2025:{lab:"2024/25",righe:[
@@ -120,7 +123,9 @@ function coppa(tipo,scritta){const k="stc"+(++NID),arg=tipo==="arg";
 window.e16Coppa=coppa;
 
 /* palmarès di una squadra: titoli, conference, record (righe con t uguale alla sigla) */
-function palm(t){const f=L=>desc((L||[]).filter(r=>r.t===t));return{ti:f(ALBO.titoli),co:f(ALBO.conf),re:f(ALBO.record)}}
+/* (21/12) McGee Cup: vincitori scritti in ALBO.coppe + la vincitrice di quest anno, appena la finale è chiusa */
+const MC_A=2027;function coppe(){const L=(ALBO.coppe||[]).slice();let c=null;try{c=window.mcgeeCampione&&mcgeeCampione()}catch(_){}if(c&&!L.some(r=>r.a===MC_A))L.push({a:MC_A,t:c});return desc(L)}
+function palm(t){const f=L=>desc((L||[]).filter(r=>r.t===t));return{ti:f(ALBO.titoli),co:f(ALBO.conf),re:f(ALBO.record),mc:f(coppe())}}
 /* piazzamenti nelle classifiche finali (solo righe con la sigla) */
 function piazz(t){const C=ALBO.CLASSIFICHE||{},o=[];for(const k of Object.keys(C).sort((a,b)=>b-a)){const R=C[k].righe||[];const i=R.findIndex(r=>r.t===t);if(i>=0)o.push({lab:C[k].lab||k,pos:i+1,n:R[i].n,v:R[i].v,p:R[i].p})}return o}
 window.e16Palmares=t=>({...palm(t),piazz:piazz(t)});
@@ -130,6 +135,12 @@ function vCampioni(){const L=desc(ALBO.titoli||[]);if(!L.length)return"";
   <div class="st-ctro">${coppa("oro")}</div>
   <div class="st-cinfo"><span class="st-yr">${e(anno(r))}</span>${lg(r.t,"big")}<b>${nomeA(r.t,r.a)}</b><em>Campioni ESPN 16</em></div></div>`).join("")}</div></section>`}
 
+function vMcgee(){const L=coppe(),tro=k=>window.mcgeeTrofeo?mcgeeTrofeo(k):coppa("oro","McGEE CUP");let S=null;try{S=window.mcgeeStato&&mcgeeStato()}catch(_){}
+ const inCorso=!L.some(r=>r.a===MC_A)&&S?`<div class="st-champ st-mcrun"><div class="st-ctro st-mctro">${tro("stmcr")}</div><div class="st-cinfo"><span class="st-yr">${stag(MC_A)}</span><b>In corso</b><em>${e(S.turno)} · settimana ${S.w}${S.live?" · si gioca ora":""}</em>${S.alive.length&&S.alive.length<16?`<div class="st-mcal">${S.alive.map(t=>lg(t)).join("")}</div><small class="st-mcal-l">ancora in corsa</small>`:""}<button class="st-mcgo" data-go="coppa">Vai alla coppa ›</button></div></div>`:"";
+ return `<section class="st-sec"><h3 class="st-h"><span>McGee Cup</span><em>vincitori della coppa</em></h3><div class="st-champs">${inCorso}${L.map((r,i)=>`<div class="st-champ st-mc${i===0?" new":""}">
+  <div class="st-ctro st-mctro">${tro("stmc"+i)}</div>
+  <div class="st-cinfo"><span class="st-yr">${e(anno(r))}</span>${lg(r.t,"big")}<b>${nomeA(r.t,r.a)}</b><em>Vincitori McGee Cup</em></div></div>`).join("")}</div></section>`}
+
 function vConf(){const L=ALBO.conf||[];if(!L.length)return"";const Y=[...new Set(L.map(r=>r.a))].sort((a,b)=>b-a);
  return `<section class="st-sec"><h3 class="st-h"><span>Campioni di conference</span><em>Est e Ovest</em></h3><div class="st-confs">${Y.map(y=>{
   const R=L.filter(r=>r.a===y).sort((a,b)=>(TM[a.t]&&TM[a.t].conf==="E"?0:1)-(TM[b.t]&&TM[b.t].conf==="E"?0:1)),nt=R.find(r=>r.nota);
@@ -138,14 +149,14 @@ function vConf(){const L=ALBO.conf||[];if(!L.length)return"";const Y=[...new Set
 function vRecord(){const L=desc(ALBO.record||[]);if(!L.length)return"";
  return `<section class="st-sec"><h3 class="st-h"><span>Miglior record</span><em>stagione regolare</em></h3><div class="st-plqs">${L.map(r=>`<div class="st-plq"><div class="st-plate"><i>★</i><small>Miglior record</small><span class="st-pyr">${e(anno(r))}</span>${lg(r.t)}<b>${nomeA(r.t,r.a)}</b></div></div>`).join("")}</div></section>`}
 
-function vBacheca(){const tile=t=>{const p=palm(t.id),n=p.ti.length+p.co.length+p.re.length;
-  return `<button class="st-tm${ST.sel===t.id?" on":""}${n?"":" none"}" data-sttm="${t.id}" aria-pressed="${ST.sel===t.id}" style="--tc:${TCOL[t.id]||"#333"}">${lg(t.id)}<b>${e(t.nome.split(" ").slice(-1)[0])}</b><span class="st-cnt">${n?`${p.ti.length?`<i class="ti">🏆${p.ti.length}</i>`:""}${p.co.length?`<i class="co">C${p.co.length}</i>`:""}${p.re.length?`<i class="re">★${p.re.length}</i>`:""}`:"<i class='z'>—</i>"}</span></button>`};
- const det=t=>{const p=palm(t),pz=piazz(t),it=[...p.ti.map(r=>({a:r.a,h:`<span class="st-ic ti">🏆</span><b>Campioni</b>`,r})),...p.co.map(r=>({a:r.a,h:`<span class="st-ic co">C</span><b>Campioni conference ${confLab(t)}</b>`,r})),...p.re.map(r=>({a:r.a,h:`<span class="st-ic re">★</span><b>Miglior record</b>`,r}))].sort((x,y)=>y.a-x.a);
+function vBacheca(){const tile=t=>{const p=palm(t.id),n=p.ti.length+p.co.length+p.re.length+p.mc.length;
+  return `<button class="st-tm${ST.sel===t.id?" on":""}${n?"":" none"}" data-sttm="${t.id}" aria-pressed="${ST.sel===t.id}" style="--tc:${TCOL[t.id]||"#333"}">${lg(t.id)}<b>${e(t.nome.split(" ").slice(-1)[0])}</b><span class="st-cnt">${n?`${p.ti.length?`<i class="ti">🏆${p.ti.length}</i>`:""}${p.co.length?`<i class="co">C${p.co.length}</i>`:""}${p.re.length?`<i class="re">★${p.re.length}</i>`:""}${p.mc.length?`<i class="mc">M${p.mc.length}</i>`:""}`:"<i class='z'>—</i>"}</span></button>`};
+ const det=t=>{const p=palm(t),pz=piazz(t),it=[...p.ti.map(r=>({a:r.a,h:`<span class="st-ic ti">🏆</span><b>Campioni</b>`,r})),...p.co.map(r=>({a:r.a,h:`<span class="st-ic co">C</span><b>Campioni conference ${confLab(t)}</b>`,r})),...p.re.map(r=>({a:r.a,h:`<span class="st-ic re">★</span><b>Miglior record</b>`,r})),...p.mc.map(r=>({a:r.a,h:`<span class="st-ic mc">M</span><b>Vincitori McGee Cup</b>`,r}))].sort((x,y)=>y.a-x.a);
   return `<div class="st-det" id="st-det" style="--tc:${TCOL[t]||"#333"}"><div class="st-deth">${lg(t,"big")}<div><b>${e(nome(t))}</b><small>${TM[t].conf==="E"?"Eastern":"Western"} Conference</small></div></div>
   ${it.length?`<ul class="st-hon">${it.map(x=>`<li>${x.h}<span class="st-hy">${e(anno(x.r))}${ex(t,x.a)?` <small>come ${e(ex(t,x.a))}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="st-none">Ancora nessun trofeo</p>`}
   ${pz.length?`<div class="st-pz"><small>Classifiche finali</small>${pz.map(x=>`<span><b>${e(x.lab)}:</b> ${x.pos}°${x.n&&nn(x.n)!==nn(nome(t))?` <em>(come ${e(x.n)})</em>`:""}${x.v!=null?` <i class="st-wl">${x.v}-${x.p}</i>`:""}</span>`).join("")}</div>`:""}</div>`};
  return `<section class="st-sec"><h3 class="st-h"><span>Bacheca per squadra</span><em>tocca una squadra</em></h3>
- <div class="st-leg"><span><i class="ti">🏆</i> titoli</span><span><i class="co">C</i> conference</span><span><i class="re">★</i> miglior record</span></div>
+ <div class="st-leg"><span><i class="ti">🏆</i> titoli</span><span><i class="co">C</i> conference</span><span><i class="re">★</i> miglior record</span><span><i class="mc">M</i> McGee Cup</span></div>
  <div class="st-grid">${TEAMS.map(tile).join("")}</div>${ST.sel&&TM[ST.sel]?det(ST.sel):""}</section>`}
 
 function vClass(){const C=ALBO.CLASSIFICHE||{},K=Object.keys(C).filter(k=>(C[k].righe||[]).length);if(!K.length)return"";/* vuote: sezione nascosta */
@@ -158,7 +169,7 @@ function vClass(){const C=ALBO.CLASSIFICHE||{},K=Object.keys(C).filter(k=>(C[k].
 function vTrofei(){NID=0;const n=(ALBO.titoli||[]).length;
  return `<div class="st-room"><button class="gback" data-go="home">‹ Home</button>
  <div class="st-hero"><span class="st-spot l"></span><span class="st-spot r"></span><div class="st-htro">${coppa("oro")}</div><div class="st-ht"><small>ESPN 16 · FantaBasket USA</small><b>Sala Trofei</b><em>Albo d'oro · ${n} ${n===1?"titolo":"titoli"} assegnati</em></div></div>
- ${vCampioni()}${vConf()}${vRecord()}${vBacheca()}${vClass()}
+ ${vCampioni()}${vMcgee()}${vConf()}${vRecord()}${vBacheca()}${vClass()}
  <p class="note">Nello stadio 3D (tasto viola «D» nel Campo di ogni squadra), in cima alle scale, la sala trofei mostra le stesse coppe e targhe.</p></div>`}
 window.SCAMBIV=window.SCAMBIV||{};SCAMBIV.trofei=vTrofei;
 (window.NAVX=window.NAVX||[]).push({k:"st",get:()=>({sel:ST.sel,cl:ST.cl}),set:o=>{ST.sel=o&&o.sel||"";ST.cl=o&&o.cl||""}});
