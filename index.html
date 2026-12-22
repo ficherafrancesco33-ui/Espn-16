@@ -1227,7 +1227,10 @@ html[data-thx="duemila"] .hbar .hsrch:not(#z1){background:linear-gradient(180deg
 html[data-thx="duemila"] .hbar .hsrch svg{color:#9a7bff!important}
 html[data-thx="duemila"] .hbar .hsrch:focus-within{border-color:rgba(56,225,255,.6)!important;box-shadow:0 0 0 1px rgba(56,225,255,.3),0 0 18px rgba(56,225,255,.3)!important}
 /* (22/12) Francesco: sfondi dei loghi della Home un po più luminosi (versione 1), i Ducks restano come sono */
-html body .hmrail .hrl:not([data-team=DUC]):not(#r1):not(#r2):not(#r3):not(#r4){background:linear-gradient(160deg,color-mix(in srgb,var(--tc),#fff 12%),color-mix(in srgb,var(--tc) 72%,#000))!important;box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 16px color-mix(in srgb,var(--tc) 60%,transparent)!important}
+/* (22/12) Francesco: capsule dei loghi uguali a Dreamers (più definite, senza alone neon): bordo chiaro sottile, base scura, ombra solo sotto */
+html body .hmrail .hrl:not(#r1):not(#r2):not(#r3):not(#r4){position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--tc) 55%,#fff)!important;border-bottom:3px solid color-mix(in srgb,var(--tc) 40%,#000)!important;box-shadow:0 6px 14px rgba(0,0,0,.4)!important;border-radius:12px!important}
+html body .hmrail .hrl:not([data-team=QUE]):not(#r1):not(#r2):not(#r3):not(#r4){background:linear-gradient(160deg,color-mix(in srgb,var(--tc),#fff 12%),color-mix(in srgb,var(--tc) 72%,#000))!important}
+html body .hmrail .hrl:not(#r1) small{color:#fff!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important}
 /* (22/12) casella della Home con le schede come Dreamers */
 .hmtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(5,10,25,.62);border-radius:11px;padding:3px;margin-bottom:9px}
 .hmtab{all:unset;text-align:center;cursor:pointer;font-family:var(--display,inherit);font-style:italic;font-weight:800;font-size:12px;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:#9fb4d8;padding:5px 2px;border-radius:8px;transition:background .15s,color .15s}

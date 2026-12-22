@@ -237,3 +237,4 @@ QUANDO LA LEGA TORNA PUBBLICA (lo dice Francesco): controllo completo e sincroni
 (22/12/2026) v150 – cassa (salary cap) dei Ducks senza la griglia rossa a quadretti, resta lo sfondo viola sfumato.
 (22/12/2026) v151 – scheda COPPA spostata dopo STATISTICHE. Nuovo stile «2K» (come Dreamers: tavolozza viola #7c3aed, ciano #38e1ff, rosa #ff4db8, sfondo con bagliori e griglia sottile) nel foglio degli stili (E16_ST.duemila); Cyber resta l ufficiale.
 (22/12/2026) v152 – REGOLA FRANCESCO: modalità notte TOLTA (interruttore #sw nascosto, E16N sempre false). Stile ufficiale = 2K (e16Stile senza scelta salvata → duemila); chi aveva scelto Parquet, Carbone e oro o Cyber lo tiene.
+(22/12/2026) v153 – capsule dei loghi della Home come Dreamers: bordo chiaro sottile, base scura da 3px, ombra solo sotto (tolto l alone colorato «neon»), record in bianco. Sfondo un po più luminoso tranne Ducks (id QUE: prima la regola escludeva DUC per errore).
