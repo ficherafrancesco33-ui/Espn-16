@@ -240,3 +240,4 @@ QUANDO LA LEGA TORNA PUBBLICA (lo dice Francesco): controllo completo e sincroni
 (22/12/2026) v153 – capsule dei loghi della Home come Dreamers: bordo chiaro sottile, base scura da 3px, ombra solo sotto (tolto l alone colorato «neon»), record in bianco. Sfondo un po più luminoso tranne Ducks (id QUE: prima la regola escludeva DUC per errore).
 (22/12/2026) v154 – tolta la striscia scorrevole SQUADRE (valori squadra lun–mer) dalla Home (valbanner.js); resta quella dei giocatori da domenica 18:00 a lunedì 18:00.
 (22/12/2026) v155 – scheda COPPA spostata subito prima della SALA TROFEI (dopo Sala Draft).
+(22/12/2026) v156 – cassa Ducks senza il bordino bianco (resta la linea viola sopra e sotto).
