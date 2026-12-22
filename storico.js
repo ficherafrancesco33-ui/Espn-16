@@ -5,6 +5,11 @@
    (ESPN non mostra in pubblico le scelte scambiate né chi è stato poi ceduto di nuovo); se c è una riga a mano per la stessa data e le stesse squadre vale quella.
    LEGA.mov = firme e tagli di free agent («Movimenti»). Banner in Home per 24 ore dopo ogni scambio, come Dreamers (tocca → Storico trade). */
 const TRADES=[
+ /* (22/12/2026) scambi del 21/12 visti su ESPN quando la lega è tornata pubblica, scelte dal file della lega del 22/12 */
+ {data:"21/12/2026",ora:"14:31",titolo:"Scambio",lati:[["FAL",["Keldon Johnson","Scelta 2° giro 2027 (dei Cougars)","Scelta 3° giro 2027 (degli Aviators)","Scelta 1° giro 2031 (dei Cougars)"]],["HOU",["Nickeil Alexander-Walker","Scelta 2° giro 2030 (dei Mavericks)"]]]},
+ {data:"21/12/2026",ora:"09:31",titolo:"Scambio",lati:[["HON",["Kelly Oubre Jr."]],["SRO",["Duncan Robinson","Joan Beringer","Scelta 2° giro 2030 (dei Monk Seal)"]]]},
+ {data:"21/12/2026",ora:"09:31",titolo:"Scambio",lati:[["ALB",["Coby White","Yves Missi"]],["SRO",["Day'Ron Sharpe"]]]},
+ {data:"21/12/2026",ora:"09:22",titolo:"Scambio",lati:[["LVA",["Keegan Murray"]],["CAN",["Nolan Traore"]]]},
  /* (22/12/2026) scambi presi dal file della lega del 22/12 (contratti e scelte) con data e ora registrate da ESPN */
  {data:"07/12/2026",ora:"22:24",titolo:"Scambio",lati:[["CHA",["Austin Reaves"]],["LVA",["Keyonte George"]]]},
  {data:"07/12/2026",ora:"09:34",titolo:"Scambio",lati:[["LVA",["Paolo Banchero","Bennett Stirtz","Scelta 1° giro 2028 (la loro, tornata dai Mayans)"]],["CAN",["Jaylon Tyson","Darius Acuff Jr.","Scelta 1° giro 2027 (dei Bluesky, migliore tra Bluesky e Mavericks)","Scelta 1° giro 2030 (degli Aliens, swap con Mayans e Bluesky)","Scelta 2° giro 2030 (dei TeaBags)","Swap 1° giro 2029: i Mayans prendono la migliore anche con la scelta degli Aliens"]]]},
