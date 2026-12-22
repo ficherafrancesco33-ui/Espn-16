@@ -226,6 +226,8 @@ async function injLoad(){if(INJ&&INJt&&Date.now()-INJt<25e3)return;try{const r=a
 /* (35) per il profilo giocatore (stats.js): stato e descrizione in italiano dell infortunio, dagli stessi dati del Centro Medico */
 window.e16InjOf=n=>{try{injLoad()}catch(_){}const L=INJ&&INJ.length?INJ:injBase();
  const k=__ownKey(n),x=L.find(y=>__ownKey(y.n)===k);if(!x)return null;const st=stOf(x.st);return{k:st,lab:STATI[st][0],txt:tipoIt(x),rit:x.rit||""}};
+/* (22/12/2026) infortunati per squadra della lega, per le ambulanze degli scontri diretti in Home (come Bleepers) */
+window.e16InjTeams=()=>{try{injLoad()}catch(_){}const L=INJ&&INJ.length?INJ:injBase(),by={};for(const x of L){const t=own(x.n);if(!t)continue;let txt="";try{txt=tipoIt(x)}catch(_){}(by[t]=by[t]||[]).push({n:x.n,nba:x.nba,k:stOf(x.st),txt,rit:x.rit||""})}return by};
 function vInf(){injLoad();const all=(INJ||[]).map(x=>({...x,t:own(x.n),k:stOf(x.st)})).filter(x=>x.t);const cnt={};all.forEach(x=>cnt[x.t]=(cnt[x.t]||0)+1);
  const wedge=t=>`<span class="wedge" style="--tc:${TCOL[t]}"><span class="badge logo lg-${t}"></span></span>`;
  const chips=`<div class="chips ichips">${TEAMS.map(x=>`<button class="chip ichip" data-it="${x.id}" aria-pressed="${G.it===x.id}"><span class="badge logo lg-${x.id}"></span>${e(nick(x))}${cnt[x.id]?`<b class="icnt">${cnt[x.id]}</b>`:""}</button>`).join("")}</div>`;
