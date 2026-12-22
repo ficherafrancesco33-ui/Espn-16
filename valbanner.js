@@ -22,7 +22,7 @@ function sqHtml(){const s=sinceSunday();if(s.m<1441||s.m>=3*1440)return"";const 
  L.sort((x,y)=>y.p-x.p);if(!L.length)return"";
  const it=x=>`<span class="tki ${x.p>=0?"su":"giu"}"><img src="${TM[x.t].logo}" alt="" style="height:24px;width:auto;margin-right:6px;align-self:center;display:inline-block;transform:translateY(1px)"><b>${e(TM[x.t].nome.split(" ").slice(-1)[0].toUpperCase())}</b><i>${x.p>=0?"▲ +":"▼ "}${Math.abs(x.p).toFixed(1).replace(".",",")}%</i></span>`,row=L.map(it).join("");
  return `<div class="tkbar tksq" role="marquee" aria-label="Valore delle squadre"><span class="tklab">SQUADRE<small>lun–mer</small></span><div class="tkvw"><div class="tktr" style="animation-duration:30s">${row}${row}</div></div></div>`}
-function put(){try{if(cur!=="home"||curTeam)return;const m=document.getElementById("main");if(!m||m.querySelector(".tkbar"))return;const hb=m.querySelector(".hbar");if(!hb)return;const h=valHtml()||sqHtml();if(h)hb.insertAdjacentHTML("afterend",h)}catch(_){}}
+function put(){try{if(cur!=="home"||curTeam)return;const m=document.getElementById("main");if(!m||m.querySelector(".tkbar"))return;const hb=m.querySelector(".hbar");if(!hb)return;const h=valHtml();/* (22/12/2026) Francesco: tolta la striscia SQUADRE (valori squadra lun–mer); resta quella dei giocatori dom–lun */if(h)hb.insertAdjacentHTML("afterend",h)}catch(_){}}
 window.e16TkTest={valHtml,sqHtml,changes,sinceSunday};
 const R0=render;render=function(){const r=R0.apply(this,arguments);put();return r};
 setTimeout(put,800);setInterval(put,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)put()});
