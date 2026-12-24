@@ -20,20 +20,20 @@ function fresh(){try{const f=typeof CAP_FILE!=="undefined"?Date.parse(CAP_FILE):
 function sync(){if(!fresh()){for(const t in CAP0)CAP[t]=JSON.parse(JSON.stringify(CAP0[t]));window.E16MOV=[];try{window.e16CtReset&&e16CtReset()}catch(_){}return true}const sig=JSON.stringify(Object.keys(ROSE).map(t=>[t,(ROSE[t]||[]).map(g=>g[0])]));if(sig===SIG)return false;SIG=sig;
  const own={};for(const t in CAP0)for(const p of CAP0[t].pl||[])own[nk(p[0])]=t;
  const espn={};for(const t in ROSE)for(const g of ROSE[t]||[])espn[nk(g[0])]={t,n:g[0]};
- const M=[],MV=[];
+ const M=[],MV=[],inTr=(n,to)=>{try{return typeof TRADES!=="undefined"&&TRADES.some(x=>(x.lati||[]).some(l=>l[0]===to&&(l[1]||[]).some(it=>nk(it)===nk(n))))}catch(_){return false}};
  for(const t in CAP0){const C=JSON.parse(JSON.stringify(CAP0[t])),keep=[];
   for(const p of C.pl||[]){const e=espn[nk(p[0])],y=(p[1]||[]).filter(v=>v!=null);
    if(!e){const tot=y.reduce((a,b)=>a+b,0),cost=Math.max(1,r1(tot*.1));y.forEach((v,i)=>{C.occ[i]=r1((C.occ[i]||0)-v)});C.tagli=r1((C.tagli||0)+cost);C.libero=r1((C.libero!=null?C.libero:CAP_TOT-(CAP0[t].occ[0]||0)-(CAP0[t].tagli||0))+y[0]-cost);
     M.push({ty:"taglio",t,n:p[0],tot:r1(tot),cost});continue}
    if(e.t!==t){/* scambio: il contratto esce da qui e va nella squadra della rosa ESPN (dopo il giro) */y.forEach((v,i)=>{C.occ[i]=r1((C.occ[i]||0)-v)});C.libero=r1((C.libero!=null?C.libero:CAP_TOT-(CAP0[t].occ[0]||0)-(CAP0[t].tagli||0))+(y[0]||0));
-    MV.push({p,to:e.t});M.push({ty:"scambio",t,to:e.t,n:p[0],v:y[0]||0,anni:y.length});continue}
+    MV.push({p,to:e.t});M.push({ty:"scambio",t,to:e.t,n:p[0],v:y[0]||0,anni:y.length,ok:inTr(p[0],e.t)});continue}
    keep.push(p)}
   C.pl=keep;CAP[t]=C}
- for(const{p,to}of MV){const C=CAP[to];if(!C)continue;const y=(p[1]||[]).filter(v=>v!=null),q=JSON.parse(JSON.stringify(p));q[3]=1;q[4]="scambio";C.pl.push(q);
+ for(const{p,to}of MV){const C=CAP[to];if(!C)continue;const y=(p[1]||[]).filter(v=>v!=null),q=JSON.parse(JSON.stringify(p));q[3]=inTr(p[0],to)?0:1;q[4]="scambio";/* (24/12) se lo scambio è già nello storico (TRADES) il contratto spostato non è «da confermare» */C.pl.push(q);
   y.forEach((v,i)=>{C.occ[i]=r1((C.occ[i]||0)+v)});C.libero=r1((C.libero!=null?C.libero:CAP_TOT-(CAP0[to].occ[0]||0)-(CAP0[to].tagli||0))-(y[0]||0))}
  for(const k in espn){if(own[k])continue;const e=espn[k],C=CAP[e.t];if(!C)continue;let v=null;try{v=window.e16Stip?e16Stip(e.n):null}catch(_){}v=v!=null?Math.max(4,r1(v)):4;
   C.pl.push([e.n,[v],0,1]);C.occ[0]=r1((C.occ[0]||0)+v);C.libero=r1((C.libero!=null?C.libero:0)-v);M.push({ty:"firma",t:e.t,n:e.n,v})}
  window.E16MOV=M;try{window.e16CtReset&&e16CtReset()}catch(_){}return true}
-window.e16CapSync=sync;sync();
+window.e16CapSync=sync;window.e16CapResync=()=>{SIG="";return sync()};sync();
 const SR=window.e16SetRose;if(SR)window.e16SetRose=function(){window.__e16RoseTs=Date.now();const r=SR.apply(this,arguments);try{sync()}catch(_){}return r};
 })();

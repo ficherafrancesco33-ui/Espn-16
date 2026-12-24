@@ -5,6 +5,8 @@
    (ESPN non mostra in pubblico le scelte scambiate né chi è stato poi ceduto di nuovo); se c è una riga a mano per la stessa data e le stesse squadre vale quella.
    LEGA.mov = firme e tagli di free agent («Movimenti»). Banner in Home per 24 ore dopo ogni scambio, come Dreamers (tocca → Storico trade). */
 const TRADES=[
+ /* (24/12) scambio mandato da Francesco: giocatori dal lunedì (quando ESPN li sposta), scelte subito */
+ {data:"24/12/2026",ora:"15:50",titolo:"Scambio",lati:[["ALA",["Michael Porter Jr."]],["FAL",["Toumani Camara","Scelta 2° giro 2029 (dei Whales)","Scelta 3° giro 2028 (dei Whales)"]]]},
  /* (22/12/2026) scambi del 21/12 visti su ESPN quando la lega è tornata pubblica, scelte dal file della lega del 22/12 */
  {data:"21/12/2026",ora:"14:31",titolo:"Scambio",lati:[["FAL",["Keldon Johnson","Scelta 2° giro 2027 (dei Cougars)","Scelta 3° giro 2027 (degli Aviators)","Scelta 1° giro 2031 (dei Cougars)"]],["HOU",["Nickeil Alexander-Walker","Scelta 2° giro 2030 (dei Mavericks)"]]]},
  {data:"21/12/2026",ora:"09:31",titolo:"Scambio",lati:[["HON",["Kelly Oubre Jr."]],["SRO",["Duncan Robinson","Joan Beringer","Scelta 2° giro 2030 (dei Monk Seal)"]]]},
@@ -24,7 +26,7 @@ const TRADES=[
  {data:"11/11/2026",ora:"11:01",titolo:"Scambio",lati:[["CAN",["Scelta 1° giro 2027 (dei Ducks)","Scelta 1° giro 2029 (dei Ducks)"]],["QUE",["Scelta 1° giro 2028 (dei Ducks)","Scelta 1° giro 2030 (dei Mayans, migliore tra Mayans, Bluesky e Aliens)","Scelta 1° giro 2030 (dei Ducks)","Scelta 1° giro 2030 (via Santa Rosa)"]]]},
  {data:"09/11/2026",ora:"21:15",titolo:"Scambio",lati:[["HON",["Rui Hachimura"]],["QUE",["Koa Peat","Scelta 2° giro 2027 (via Honolulu)","Scelta 3° giro 2028 (via Mavericks)"]]]}
 ];/* (115) giocatori degli scambi: subito nelle rose della nuova squadra; negli scontri diretti dal lunedì (formazione ESPN) */
-try{window.e16Pending&&e16Pending(TRADES)}catch(e){}
+try{window.e16Pending&&e16Pending(TRADES)}catch(e){}try{window.e16CapResync&&e16CapResync()}catch(e){}/* (24/12) capsync rivede gli scambi ora che TRADES c è */
 
 (function(){
 const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
