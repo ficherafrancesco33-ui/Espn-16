@@ -32,7 +32,7 @@ function sync(){if(!fresh()){for(const t in CAP0)CAP[t]=JSON.parse(JSON.stringif
  for(const{p,to}of MV){const C=CAP[to];if(!C)continue;const y=(p[1]||[]).filter(v=>v!=null),q=JSON.parse(JSON.stringify(p));q[3]=inTr(p[0],to)?0:1;q[4]="scambio";/* (24/12) se lo scambio è già nello storico (TRADES) il contratto spostato non è «da confermare» */C.pl.push(q);
   y.forEach((v,i)=>{C.occ[i]=r1((C.occ[i]||0)+v)});C.libero=r1((C.libero!=null?C.libero:CAP_TOT-(CAP0[to].occ[0]||0)-(CAP0[to].tagli||0))-(y[0]||0))}
  for(const k in espn){if(own[k])continue;const e=espn[k],C=CAP[e.t];if(!C)continue;let v=null;try{v=window.e16Stip?e16Stip(e.n):null}catch(_){}v=v!=null?Math.max(4,r1(v)):4;
-  C.pl.push([e.n,[v],0,1]);C.occ[0]=r1((C.occ[0]||0)+v);C.libero=r1((C.libero!=null?C.libero:0)-v);M.push({ty:"firma",t:e.t,n:e.n,v})}
+  C.pl.push([e.n,[v],0,1]);C.occ[0]=r1((C.occ[0]||0)+v);C.libero=r1((C.libero!=null?C.libero:0)-v);M.push({ty:"firma",t:e.t,n:e.n,v,tr:inTr(e.n,e.t)?1:0})/* (26/12) firma provvisoria passata con uno scambio dello storico */}
  window.E16MOV=M;try{window.e16CtReset&&e16CtReset()}catch(_){}return true}
 window.e16CapSync=sync;window.e16CapResync=()=>{SIG="";return sync()};sync();
 const SR=window.e16SetRose;if(SR)window.e16SetRose=function(){window.__e16RoseTs=Date.now();const r=SR.apply(this,arguments);try{sync()}catch(_){}return r};
