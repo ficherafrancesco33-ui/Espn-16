@@ -5,6 +5,9 @@
    (ESPN non mostra in pubblico le scelte scambiate né chi è stato poi ceduto di nuovo); se c è una riga a mano per la stessa data e le stesse squadre vale quella.
    LEGA.mov = firme e tagli di free agent («Movimenti»). Banner in Home per 24 ore dopo ogni scambio, come Dreamers (tocca → Storico trade). */
 const TRADES=[
+ /* (31/12) due scambi mandati da Francesco: giocatori dal lunedì (quando ESPN li sposta), scelte subito */
+ {data:"31/12/2026",ora:"12:01",titolo:"Scambio",lati:[["LVA",["Noah Clowney","Swap 1° giro 2028: la peggiore tra Aliens e Mavericks"]],["CAN",["Swap 1° giro 2028: la migliore tra Aliens e Mavericks","Scelta 2° giro 2031 (degli Aliens)"]]]},
+ {data:"31/12/2026",ora:"12:00",titolo:"Scambio",lati:[["LVA",["Collin Gillespie","Toumani Camara"]],["FAL",["Bennett Stirtz","Keegan Murray","Cameron Johnson","Scelta 2° giro 2029 (degli Aliens)","Scelta 2° giro 2031 (dei Samb)"]]]},
  /* (30/12) scambio mandato da Francesco: giocatori dal lunedì (quando ESPN li sposta), scelte subito */
  {data:"30/12/2026",ora:"12:00",titolo:"Scambio",lati:[["BOS",["John Collins"]],["FAL",["Jake LaRavia","Scelta 3° giro 2027 (dei Teabags)","Scelta 2° giro 2031 (dei Mavericks, torna a casa)"]]]},
  /* (26/12) scambio mandato da Francesco: giocatori dal lunedì (quando ESPN li sposta), scelte subito */
